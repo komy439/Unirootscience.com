@@ -356,3 +356,6 @@ html[lang=ar] .bandH h2{font-size:clamp(42px,5.8vw,70px)!important}
 html[lang=ar] .bandH i{background:linear-gradient(270deg,rgba(255,91,35,.6),rgba(255,91,35,0))!important}
 nav a[href^="#band-"]{color:var(--sec)!important;font-size:15px!important;font-weight:600}
 nav a[href^="#band-"]:hover{color:#ff8a5c!important}
+
+/* the ad video under the hero: wide on computers, the reels cut on phones */
+.adSec{padding:70px 0 10px}.adSec .rv{text-align:center}.adSec .kick{margin-bottom:22px}.adv video{width:100%;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 40px 100px #000;background:#000}.adP{display:none!important;max-width:420px;margin:0 auto}@media (max-width:700px){.adW{display:none!important}.adP{display:block!important}}
