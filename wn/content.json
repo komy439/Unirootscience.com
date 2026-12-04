@@ -508,7 +508,7 @@
    "poster": "read/why-pi-diagrams/en/01.jpg",
    "date": "2026-11-16",
    "show": true,
-   "isNew": true,
+   "isNew": false,
    "pin": true
   },
   {
@@ -986,5 +986,9 @@
    "isNew": false
   }
  ],
- "moved": {}
+ "moved": {},
+ "next": {
+  "ar": "هل تاملت في ساعتك ووقتك من قبل ؟!",
+  "en": "Have you  ever watched your watch ?!"
+ }
 }
