@@ -3,6 +3,7 @@
 // Owner mode (?own=uniroot369): add, edit, hide, reorder, mark new, set the red badge number by hand, and Publish to the site.
 (function () {
   var CATS = [
+    { k: 'general', en: 'General', ar: 'عام', c: '#ff9a3c' },   // General: what goes in it shows straight on the home page
     { k: 'bio', en: 'Bio', ar: 'أحياء', c: '#e6b85c' },
     { k: 'physics', en: 'Physics', ar: 'فيزياء', c: '#f3cf7a' },
     { k: 'math', en: 'Math', ar: 'رياضيات', c: '#fff0c8' },
@@ -98,7 +99,9 @@
         li.forEach(function (i) { col.appendChild(row(i)); });
         var add = el('div', 'wnAdd wnOwn'), ab = el('button', '', lc[0] === 'ar' ? '+ إضافة' : '+ Add'); ab.type = 'button';
         ab.onclick = function () { edit({ cat: c.k, lang: lc[0], type: 'note', show: true, isNew: true, date: new Date().toISOString().slice(0, 10) }); };
-        add.appendChild(ab); col.appendChild(add); cols.appendChild(col);
+        add.appendChild(ab);
+        if (c.k === 'general') { var pn = el('button', 'pnow', lc[0] === 'ar' ? '⚡ نشر علطول' : '⚡ Publish now'); pn.type = 'button'; pn.onclick = function () { var pb = panel.querySelector('[data-a=pub]'); if (pb) pb.click(); }; add.appendChild(pn); }
+        col.appendChild(add); cols.appendChild(col);
       });
       f.appendChild(cols); body.appendChild(f);
     });
@@ -277,8 +280,16 @@
     });
     document.querySelectorAll('.wnPin').forEach(function (box) {
       var cat = box.getAttribute('data-cat'); box.innerHTML = '';
-      var all = data.items.filter(function (i) { return i.pin && i.cat === cat && i.show !== false; }), mine = all.filter(function (i) { return i.lang === l; });
+      var gen = cat === 'general', all = data.items.filter(function (i) { return (i.pin || gen) && i.cat === cat && i.show !== false; }), mine = all.filter(function (i) { return i.lang === l; });
       (mine.length ? mine : all).forEach(function (i) { box.appendChild(card(i)); });
+      if (gen) {   // the General band: on the page for everyone when it has something; the owner gets + Add and ⚡ Publish now right here
+        var band = box.closest('.band'); if (band) band.classList.toggle('wnEmptyBand', !all.length);
+        var ob = el('div', 'wnGenOwn wnOwn'), a1 = el('button', '', l === 'ar' ? '+ إضافة' : '+ Add'), a2 = el('button', 'pnow', l === 'ar' ? '⚡ نشر علطول' : '⚡ Publish now');
+        a1.type = a2.type = 'button';
+        a1.onclick = function () { openP(); edit({ cat: 'general', lang: l, type: 'video', show: true, isNew: true, date: new Date().toISOString().slice(0, 10) }); };
+        a2.onclick = function () { var pb = panel.querySelector('[data-a=pub]'); if (pb) pb.click(); };
+        ob.appendChild(a1); ob.appendChild(a2); box.appendChild(ob);
+      }
     });
     document.querySelectorAll('.band').forEach(function (b) {
       var vis = Array.prototype.some.call(b.children, function (k) { return !k.classList.contains('bandH') && k.style.display !== 'none' && (!k.classList.contains('wnPin') || k.children.length); });

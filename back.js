@@ -18,8 +18,8 @@
     if (same && history.length > 1) history.back(); else location.href = './';
   }
   var css = document.createElement('style');
-  css.textContent = '.ubk{position:fixed;z-index:2147483000;top:50%;margin-top:-21px;left:8px;width:42px;height:42px;border-radius:50%;border:1px solid #e0a030;background:#0b0b0dcc;color:#ffd83a;font:700 22px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px #000a;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px)}' +
-    'html[lang=ar] .ubk{left:auto;right:8px}.ubk[hidden]{display:none}.ubk:active{transform:scale(.94)}';
+  css.textContent = '.ubk{position:fixed;z-index:2147483000;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);left:50%;margin-left:-21px;width:42px;height:42px;border-radius:50%;border:1px solid #e0a030;background:#0b0b0dcc;color:#ffd83a;font:700 22px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px #000a;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px)}' +
+    '.ubk[hidden]{display:none}.ubk:active{transform:scale(.94)}';
   document.head.appendChild(css);
   var b = document.createElement('button'); b.type = 'button'; b.className = 'ubk'; b.setAttribute('aria-label', 'Back');
   function paint() { var ar = h.lang === 'ar', tx = ar ? '→' : '←', hd = !!(HOME && !top()); if (b.textContent !== tx) { b.textContent = tx; b.title = ar ? 'رجوع' : 'Back'; } if (b.hidden !== hd) b.hidden = hd; }   // only touch what changed (the watchers below see every touch)

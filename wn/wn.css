@@ -253,3 +253,9 @@ html.own .fbBell:not([hidden]){display:inline-flex;align-items:center;gap:6px}
 .fbPop .sv{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;background:#f3cf7a;color:#0c0b09;font:600 13px Poppins,system-ui,sans-serif}
 .fbPop .ac span{color:#f3cf7a}
 .fbFlash{outline:2px solid #ff6b2b;outline-offset:6px;border-radius:12px;transition:outline-color .6s}
+
+/* General (Dec 4): first folder; its items sit on the home page */
+.band.wnEmptyBand{display:none}html.own .band.wnEmptyBand{display:block}
+.wnGenOwn{display:flex;gap:10px;justify-content:center;margin:14px auto 4px;flex-wrap:wrap}
+.wnGenOwn button,.wnAdd .pnow{font:700 14px Poppins,Cairo,sans-serif;padding:9px 18px;border-radius:999px;border:1px solid #e0a030;background:#16120a;color:#ffd83a;cursor:pointer}
+.wnGenOwn .pnow,.wnAdd .pnow{background:linear-gradient(180deg,#ffb347,#e07a10);color:#1a0d00;border-color:#ffb347;margin-inline-start:8px}
