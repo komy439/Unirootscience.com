@@ -222,7 +222,7 @@
       '<label>' + (ui ? 'الفولدر' : 'Folder') + '</label><select name="cat">' + CATS.map(function (c) { return '<option value="' + c.k + '"' + (c.k === i.cat ? ' selected' : '') + '>' + c.en + ' · ' + c.ar + '</option>'; }).join('') + '</select>' +
       '<label>' + (ui ? 'النوع' : 'Type') + '</label><select name="type">' + Object.keys(TY).map(function (t) { return '<option value="' + t + '"' + (t === i.type ? ' selected' : '') + '>' + TYN[t][ui ? 1 : 0] + '</option>'; }).join('') + '</select><div class="fl">';
     F.forEach(function (f) { var big = f[0] === 'text', txt = f[0] === 'title' || f[0] === 'sub' || f[0] === 'text'; hs += '<label>' + f[1] + '</label>' + (big ? '<textarea name="text" class="tx"></textarea>' : '<input name="' + f[0] + '"' + (txt ? ' class="tx"' : ' dir="ltr"') + '>'); });
-    hs += '</div><div class="r"><button type="button" data-c>' + (ui ? 'إلغاء' : 'Cancel') + '</button><button class="p">' + (ui ? 'حفظ' : 'Save') + '</button></div></form>';
+    hs += '</div><div class="r"><button type="button" data-c>' + (ui ? 'إلغاء' : 'Cancel') + '</button><button class="p">' + (ui ? 'حفظ' : 'Save') + '</button><button type="button" class="p pnow" data-now>' + (ui ? '⚡ حفظ ونشر علطول' : '⚡ Save and publish now') + '</button></div></form>';
     form.innerHTML = hs; form.classList.add('on');
     var fm = form.querySelector('form');
     F.forEach(function (f) { fm.elements[f[0]].value = i[f[0]] || ''; });
@@ -236,7 +236,9 @@
       if (!i.title) { fm.elements.title.focus(); return; }
       if (isNew) { i.id = 'i' + Date.now(); data.items.unshift(i); }
       open[i.cat] = true; save(); form.classList.remove('on'); render();
+      if (fm.dataset.now) { fm.dataset.now = ''; var pb = panel.querySelector('[data-a=pub]'); if (pb) pb.click(); }   // ⚡ straight to the public page
     };
+    fm.querySelector('[data-now]').onclick = function () { fm.dataset.now = '1'; if (fm.requestSubmit) fm.requestSubmit(); else fm.onsubmit(new Event('submit')); };
   }
   badgeIn.oninput = function () { var v = badgeIn.value.trim(); data.badge = v === '' ? null : Math.max(0, Math.min(99, parseInt(v, 10) || 0)); save(); var keep = badgeIn.value; render(); badgeIn.value = keep; };
   function movedItems(cat) {
