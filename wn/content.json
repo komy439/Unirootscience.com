@@ -3,6 +3,20 @@
  "items": [
   {
    "cat": "general",
+   "lang": "en",
+   "type": "note",
+   "show": true,
+   "isNew": true,
+   "date": "2026-12-04",
+   "title": "New program",
+   "sub": "",
+   "text": "",
+   "ref": "",
+   "poster": "",
+   "id": "i1796409308257"
+  },
+  {
+   "cat": "general",
    "lang": "ar",
    "type": "note",
    "show": true,
