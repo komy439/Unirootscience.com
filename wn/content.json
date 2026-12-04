@@ -3,6 +3,20 @@
  "items": [
   {
    "cat": "general",
+   "lang": "ar",
+   "type": "video",
+   "show": true,
+   "isNew": true,
+   "date": "2026-12-04",
+   "title": "برنامج جديد",
+   "sub": "",
+   "text": "",
+   "ref": "",
+   "poster": "",
+   "id": "i1796413990159"
+  },
+  {
+   "cat": "general",
    "lang": "en",
    "type": "note",
    "show": true,
