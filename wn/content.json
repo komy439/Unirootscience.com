@@ -2,6 +2,20 @@
  "badge": null,
  "items": [
   {
+   "cat": "general",
+   "lang": "ar",
+   "type": "note",
+   "show": true,
+   "isNew": true,
+   "date": "2026-12-04",
+   "title": "New",
+   "sub": "",
+   "text": "",
+   "ref": "",
+   "poster": "",
+   "id": "i1796402631623"
+  },
+  {
    "id": "pi1-ar",
    "cat": "math",
    "lang": "ar",
@@ -986,7 +1000,10 @@
    "isNew": false
   }
  ],
- "moved": {},
+ "moved": {
+  "cell": "math",
+  "body": "physics"
+ },
  "next": {
   "ar": "هل تاملت في ساعتك ووقتك من قبل ؟!",
   "en": "Have you  ever watched your watch ?!"
