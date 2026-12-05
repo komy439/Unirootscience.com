@@ -3,6 +3,20 @@
  "items": [
   {
    "cat": "general",
+   "lang": "en",
+   "type": "note",
+   "show": true,
+   "isNew": true,
+   "date": "2026-12-05",
+   "title": "+ measure",
+   "sub": "",
+   "text": "",
+   "ref": "",
+   "poster": "",
+   "id": "i1796481539770"
+  },
+  {
+   "cat": "general",
    "lang": "ar",
    "type": "note",
    "show": true,
