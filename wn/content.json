@@ -4,44 +4,16 @@
   {
    "cat": "general",
    "lang": "ar",
-   "type": "video",
-   "show": true,
-   "isNew": true,
-   "date": "2026-12-04",
-   "title": "برنامج جديد",
-   "sub": "",
-   "text": "",
-   "ref": "",
-   "poster": "",
-   "id": "i1796413990159"
-  },
-  {
-   "cat": "general",
-   "lang": "en",
    "type": "note",
    "show": true,
    "isNew": true,
-   "date": "2026-12-04",
-   "title": "New program",
+   "date": "2026-12-05",
+   "title": "+ قياسات",
    "sub": "",
    "text": "",
    "ref": "",
    "poster": "",
-   "id": "i1796409308257"
-  },
-  {
-   "cat": "general",
-   "lang": "ar",
-   "type": "note",
-   "show": true,
-   "isNew": true,
-   "date": "2026-12-04",
-   "title": "New",
-   "sub": "",
-   "text": "",
-   "ref": "",
-   "poster": "",
-   "id": "i1796402631623"
+   "id": "i1796481277598"
   },
   {
    "id": "pi1-ar",
