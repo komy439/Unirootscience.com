@@ -20,6 +20,14 @@ html[lang=en] .t{font-family:Inter,system-ui,sans-serif;font-size:16px;font-weig
 .foot a{color:var(--gold)}
 html[lang=ar] .foot{font-family:Ami,serif;font-size:16px}
 .err{text-align:center;padding:80px 20px;color:#8c8270}
+.art{background:linear-gradient(#17140f,#0e0c09);border:1px solid rgba(243,207,122,.18);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6);padding:34px 30px 28px}
+.art h1{margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid rgba(243,207,122,.35);font-family:Ami,serif;font-size:34px;line-height:1.4;color:var(--gold)}
+html[lang=en] .art h1{font-family:Georgia,'Times New Roman',serif;font-size:30px}
+.art p{margin:0 0 18px;font-size:17px;line-height:2;color:#efe6cf}
+html[lang=ar] .art p{font-family:Ami,serif;font-size:21px;line-height:2.1}
+html[lang=en] .art p{font-family:Georgia,'Times New Roman',serif}
+.art p.k{color:var(--gold)}
+@media (max-width:640px){.art{padding:24px 18px 16px}.art h1{font-size:27px}html[lang=ar] .art p{font-size:19px}}
 @media print{body{display:none}}
 @media (max-width:640px){.s{display:none}.bar{gap:8px;padding:10px}.t{font-size:17px}.btn,.lang,.vb{padding:6px 10px!important}}
 </style></head><body>
@@ -42,8 +50,15 @@ html[lang=ar] .foot{font-family:Ami,serif;font-size:16px}
     var n=o.n[l]||o.n.ar;document.getElementById('t').textContent=o.t[l];if(window.UNIROOT_VAULT)UNIROOT_VAULT(document.querySelector('.bar'),o.t[l]);document.title=o.t[l]+' · uni root';try{document.getElementById('md').setAttribute('content',o.t[l]+(AR?' · مقال من uni root للقراءة على الصفحة':' · an article from uni root, to read on the page'))}catch(e){}
     document.getElementById('s').textContent=AR?num(n)+(n>10?' صفحة':n>2?' صفحات':' صفحة'):n+(n>1?' pages':' page');
     var w=document.getElementById('w'),ll=o.n[l]?l:'ar';
+    if(/^article-/.test(d)){fetch('read/arts.json').then(function(r){return r.json()}).then(function(T){var a=T[d]&&(T[d][l]||T[d].ar);if(!a)throw 0;
+      var e=function(x){return String(x).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})},P=a[1],h='<article class="art"><h1>'+e(a[0])+'</h1>';
+      for(var j=0;j<P.length;j++)h+='<p'+(j===P.length-1?' class="k"':'')+'>'+e(P[j])+'</p>';
+      w.innerHTML=h+'</article>';document.getElementById('s').textContent='';
+      try{document.getElementById('md').setAttribute('content',P[0].slice(0,155))}catch(x){}
+    }).catch(function(){img()});return}
+    img();function img(){
     for(var i=1;i<=n;i++){var p=document.createElement('div');p.className='pg';var s=String(i).padStart(2,'0');
-      p.innerHTML='<img src="read/'+d+'/'+ll+'/'+s+'.jpg" alt="" draggable="false" loading="'+(i<3?'eager':'lazy')+'"><span class="no" dir="ltr">'+i+' / '+n+'</span>';w.appendChild(p)}
+      p.innerHTML='<img src="read/'+d+'/'+ll+'/'+s+'.jpg" alt="" draggable="false" loading="'+(i<3?'eager':'lazy')+'"><span class="no" dir="ltr">'+i+' / '+n+'</span>';w.appendChild(p)}}
   });
   document.addEventListener('contextmenu',function(e){e.preventDefault()});
   document.addEventListener('dragstart',function(e){e.preventDefault()});
