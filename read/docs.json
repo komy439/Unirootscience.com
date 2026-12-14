@@ -108,5 +108,15 @@
    "ar": 9,
    "en": 7
   }
+ },
+ "pro-analysis": {
+  "t": {
+   "ar": "أسلوب التحليل في uni root pro",
+   "en": "The analysis method in uni root pro"
+  },
+  "n": {
+   "ar": 10,
+   "en": 10
+  }
  }
 }
