@@ -2,6 +2,34 @@
  "badge": null,
  "items": [
   {
+   "cat": "general",
+   "date": "2026-12-24",
+   "id": "max-v-en",
+   "isNew": true,
+   "lang": "en",
+   "poster": "library/uni-root-max-en.jpg",
+   "ref": "library/uni-root-max-en.mp4",
+   "show": true,
+   "sub": "A chosen circle of frequencies: the session, the measurement and the analysis.",
+   "text": "",
+   "title": "uni root max",
+   "type": "video"
+  },
+  {
+   "cat": "general",
+   "date": "2026-12-24",
+   "id": "max-v-ar",
+   "isNew": true,
+   "lang": "ar",
+   "poster": "library/uni-root-max-ar.jpg",
+   "ref": "library/uni-root-max-ar.mp4",
+   "show": true,
+   "sub": "دائرة ترددات مختارة: الجلسة والقياس والتحليل.",
+   "text": "",
+   "title": "uni root max",
+   "type": "video"
+  },
+  {
    "id": "st-v-en",
    "cat": "general",
    "lang": "en",
